@@ -47,3 +47,8 @@ yarn add @maru-ui/picker-view
 | `getSignedAngleDelta`                                                | 두 각도 사이의 최단 회전량을 시계 방향 양수로 반환.                                                            |
 | `getNextClockValueByKey`                                             | 키보드 입력으로 다음 시간 값을 계산. 분이 넘치면 시도 함께 바꿉니다.                                           |
 | 타입 (`MomentumEngineConfig`, `VelocitySample`, `ClockTimeValue` 등) | 엔진·스텝 결과·시계 값용 타입.                                                                                 |
+| `getRadialSlices`                                                    | 도넛 링을 항목 수만큼 조각으로 나눈 중심·시작·끝 각도를 계산.                                                  |
+| `getRadialSlicePath`                                                 | 도넛 조각(부채꼴 링)의 SVG path를 생성.                                                                        |
+| `getRadialItemOffset`                                                | 조각 안에 아이콘·라벨을 놓을 위치를 중심 기준 오프셋으로 계산.                                                 |
+| `resolveRadialIndexFromPointer`                                      | 포인터 위치가 가리키는 조각을 반환. 가운데 데드존이나 간격이면 `null`.                                         |
+| `getNextRadialIndexByKey`                                            | 방향키로 원형 메뉴의 다음 활성 조각을 계산. 비활성 조각은 건너뜁니다.                                          |

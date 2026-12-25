@@ -12,6 +12,7 @@
   "dependencies": {
     "@maru-ui/clock-time-picker": "workspace:*",
     "@maru-ui/picker-view": "workspace:*",
+    "@maru-ui/radial-menu": "workspace:*",
     "fumadocs-core": "^16.6.10",
     "zod": "^4.3.6",
     "fumadocs-mdx": "^14.2.9",

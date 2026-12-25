@@ -1,5 +1,5 @@
 {
   "title": "React",
   "root": true,
-  "pages": ["components/picker-view", "components/clock-time-picker"]
+  "pages": ["components/picker-view", "components/clock-time-picker", "components/radial-menu"]
 }
