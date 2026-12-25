@@ -1,6 +1,6 @@
 {
   "name": "@maru-ui/clock-time-picker",
-  "version": "0.0.1",
+  "version": "0.1.0",
   "description": "Clock-style time picker UI component and headless hook",
   "type": "module",
   "main": "./dist/index.js",
