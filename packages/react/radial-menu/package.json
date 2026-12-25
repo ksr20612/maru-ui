@@ -1,6 +1,6 @@
 {
   "name": "@maru-ui/radial-menu",
-  "version": "0.0.1",
+  "version": "0.1.0",
   "description": "Animated donut-shaped radial menu UI component and headless hook",
   "type": "module",
   "main": "./dist/index.js",
