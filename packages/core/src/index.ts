@@ -62,3 +62,29 @@ export {
 } from './clock/getNextClockValueByKey/getNextClockValueByKey';
 export { type GetClockAngleOptions } from './clock/getClockAngle/getClockAngle';
 export { type SnapMinuteOptions } from './clock/snapMinute/snapMinute';
+
+export type { RadialPoint, RadialSlice } from './radial-menu/radial-menu.types';
+export {
+  default as getRadialSlices,
+  type GetRadialSlicesOptions,
+} from './radial-menu/getRadialSlices/getRadialSlices';
+export {
+  default as getRadialPoint,
+  type GetRadialPointOptions,
+} from './radial-menu/getRadialPoint/getRadialPoint';
+export {
+  default as getRadialSlicePath,
+  type GetRadialSlicePathOptions,
+} from './radial-menu/getRadialSlicePath/getRadialSlicePath';
+export {
+  default as getRadialItemOffset,
+  type GetRadialItemOffsetOptions,
+} from './radial-menu/getRadialItemOffset/getRadialItemOffset';
+export {
+  default as resolveRadialIndexFromPointer,
+  type ResolveRadialIndexFromPointerOptions,
+} from './radial-menu/resolveRadialIndexFromPointer/resolveRadialIndexFromPointer';
+export {
+  default as getNextRadialIndexByKey,
+  type GetNextRadialIndexByKeyOptions,
+} from './radial-menu/getNextRadialIndexByKey/getNextRadialIndexByKey';

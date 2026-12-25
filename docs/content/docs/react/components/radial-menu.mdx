@@ -1,0 +1,370 @@
+---
+title: '@maru-ui/radial-menu'
+---
+
+**RadialMenu**는 **도넛 모양의 원형 메뉴** UI입니다.
+
+메뉴 옵션들은 원형 메뉴의 부채꼴 조각으로 나뉩니다.
+
+<Tabs items={['Preview', 'Code']}>
+  <Tab value="Preview">
+    <RadialMenuBasicDemo />
+  </Tab>
+  <Tab value="Code">
+
+```tsx
+import { useState } from 'react';
+import { RadialMenu } from '@maru-ui/radial-menu';
+import '@maru-ui/radial-menu/styles';
+
+const items = [
+  { id: 'copy', label: '복사' },
+  { id: 'paste', label: '붙여넣기' },
+  { id: 'cut', label: '잘라내기' },
+  { id: 'share', label: '공유' },
+];
+
+export function Example() {
+  const [selected, setSelected] = useState<string | null>(null);
+
+  return (
+    <RadialMenu
+      items={items}
+      closeOnSelect={false}
+      closeOnOutsidePointer={false}
+      value={selected}
+      onValueChange={setSelected}
+    />
+  );
+}
+```
+
+  </Tab>
+</Tabs>
+
+## 설치
+
+### pnpm
+
+```bash
+pnpm add @maru-ui/radial-menu
+```
+
+### npm
+
+```bash
+npm i @maru-ui/radial-menu
+```
+
+### yarn
+
+```bash
+yarn add @maru-ui/radial-menu
+```
+
+스타일을 쓰려면 엔트리에서 CSS를 한 번 불러옵니다.
+
+```tsx
+import '@maru-ui/radial-menu/styles';
+```
+
+## Example
+
+### 트리거로 열고 닫기
+
+`trigger`를 넘기면 트리거를 누를 때마다 `onOpenChange`로 열림 상태 변경을 요청합니다. `open`과 `onOpenChange`로 열림 상태를 직접 제어합니다. 메뉴는 트리거 아래에 펼쳐지고, 항목을 고르거나 `Escape`를 누르거나 바깥을 누르면 닫힘을 요청합니다.
+
+<Tabs items={['Preview', 'Code']}>
+  <Tab value="Preview">
+    <RadialMenuTriggerDemo />
+  </Tab>
+  <Tab value="Code">
+
+```tsx
+import { useState } from 'react';
+import { RadialMenu } from '@maru-ui/radial-menu';
+import '@maru-ui/radial-menu/styles';
+
+export function TriggerExample() {
+  const [open, setOpen] = useState(false);
+
+  return (
+    <RadialMenu
+      items={items}
+      open={open}
+      onOpenChange={setOpen}
+      onSelect={(item) => console.log(item.id)}
+      trigger={<button type="button">메뉴 열기</button>}
+    />
+  );
+}
+```
+
+  </Tab>
+</Tabs>
+
+### 가운데 허브 커스터마이징
+
+`renderCenter`로 가운데 허브를 직접 그릴 수 있습니다. 전달받은 `item`은 hover, focus, 선택 중인 항목이며, 없으면 `null`입니다.
+
+<Tabs items={['Preview', 'Code']}>
+  <Tab value="Preview">
+    <RadialMenuCustomCenterDemo />
+  </Tab>
+  <Tab value="Code">
+
+```tsx
+import { useState } from 'react';
+import { RadialMenu } from '@maru-ui/radial-menu';
+import '@maru-ui/radial-menu/styles';
+
+const items = [
+  { id: 'copy', label: '복사' },
+  { id: 'paste', label: '붙여넣기' },
+  { id: 'cut', label: '잘라내기' },
+  { id: 'share', label: '공유' },
+];
+
+export function CustomCenterExample() {
+  const [selected, setSelected] = useState<string | null>(null);
+
+  return (
+    <RadialMenu
+      items={items}
+      closeOnSelect={false}
+      closeOnOutsidePointer={false}
+      value={selected}
+      onValueChange={setSelected}
+      renderCenter={({ item }) => <span>{item ? item.label : '선택하세요'}</span>}
+    />
+  );
+}
+```
+
+  </Tab>
+</Tabs>
+
+### 비활성 항목
+
+항목에 `disabled`를 주면 선택할 수 없습니다. 방향키로 이동할 때는 비활성 항목을 건너뜁니다.
+
+<Tabs items={['Preview', 'Code']}>
+  <Tab value="Preview">
+    <RadialMenuDisabledDemo />
+  </Tab>
+  <Tab value="Code">
+
+```tsx
+import { useState } from 'react';
+import { RadialMenu } from '@maru-ui/radial-menu';
+import '@maru-ui/radial-menu/styles';
+
+const items = [
+  { id: 'copy', label: '복사' },
+  { id: 'paste', label: '붙여넣기', disabled: true },
+  { id: 'cut', label: '잘라내기' },
+  { id: 'share', label: '공유' },
+  { id: 'edit', label: '편집' },
+  { id: 'star', label: '즐겨찾기', disabled: true },
+];
+
+export function DisabledExample() {
+  const [selected, setSelected] = useState<string | null>(null);
+
+  return (
+    <RadialMenu
+      items={items}
+      closeOnSelect={false}
+      closeOnOutsidePointer={false}
+      value={selected}
+      onValueChange={setSelected}
+    />
+  );
+}
+```
+
+  </Tab>
+</Tabs>
+
+### 크기와 배치
+
+`size`로 지름을, `innerRadius`로 가운데 구멍의 반지름을 정합니다. `startAngle`은 첫 번째 조각의 중심 각도이고, `gap`은 조각 사이 간격입니다.
+
+<Tabs items={['Preview', 'Code']}>
+  <Tab value="Preview">
+    <RadialMenuGeometryDemo />
+  </Tab>
+  <Tab value="Code">
+
+```tsx
+import { useState } from 'react';
+import { RadialMenu } from '@maru-ui/radial-menu';
+import '@maru-ui/radial-menu/styles';
+
+const items = [
+  { id: 'copy', label: '복사' },
+  { id: 'paste', label: '붙여넣기' },
+  { id: 'cut', label: '잘라내기' },
+  { id: 'share', label: '공유' },
+];
+
+export function GeometryExample() {
+  const [selected, setSelected] = useState<string | null>(null);
+
+  return (
+    <RadialMenu
+      items={items}
+      size={240}
+      innerRadius={64}
+      startAngle={45}
+      gap={6}
+      closeOnSelect={false}
+      closeOnOutsidePointer={false}
+      value={selected}
+      onValueChange={setSelected}
+    />
+  );
+}
+```
+
+  </Tab>
+</Tabs>
+
+### 라벨만 표시
+
+아이콘이 없는 항목은 라벨을 표시합니다. `showLabels`로 라벨 표시 여부를 직접 정할 수도 있습니다.
+
+<Tabs items={['Preview', 'Code']}>
+  <Tab value="Preview">
+    <RadialMenuLabelOnlyDemo />
+  </Tab>
+  <Tab value="Code">
+
+```tsx
+import { useState } from 'react';
+import { RadialMenu } from '@maru-ui/radial-menu';
+import '@maru-ui/radial-menu/styles';
+
+const items = [
+  { id: 'copy', label: '복사' },
+  { id: 'paste', label: '붙여넣기' },
+  { id: 'cut', label: '잘라내기' },
+  { id: 'share', label: '공유' },
+  { id: 'edit', label: '편집' },
+  { id: 'star', label: '즐겨찾기' },
+];
+
+export function LabelOnlyExample() {
+  const [selected, setSelected] = useState<string | null>(null);
+
+  return (
+    <RadialMenu
+      items={items}
+      showLabels
+      closeOnSelect={false}
+      closeOnOutsidePointer={false}
+      value={selected}
+      onValueChange={setSelected}
+    />
+  );
+}
+```
+
+  </Tab>
+</Tabs>
+
+## 키보드
+
+| 키                         | 동작                                                |
+| -------------------------- | --------------------------------------------------- |
+| `ArrowRight` / `ArrowDown` | 시계 방향의 다음 항목으로 이동 (비활성 항목 건너뜀) |
+| `ArrowLeft` / `ArrowUp`    | 반시계 방향의 이전 항목으로 이동                    |
+| `Home` / `End`             | 첫 번째 / 마지막 활성 항목으로 이동                 |
+| `Enter` / `Space`          | 현재 항목 선택                                      |
+| `Escape`                   | 메뉴 닫기                                           |
+| `Tab`                      | 메뉴 닫기                                           |
+
+메뉴가 열리면 선택된 항목(없으면 첫 활성 항목)으로 포커스가 이동하고, 닫히면 이전에 포커스되어 있던 요소로 돌아갑니다.
+
+OS에서 **애니메이션 줄이기**를 켜면 열림·닫힘·hover 애니메이션 없이 바로 표시됩니다.
+
+## Parameter — `RadialMenuProps`
+
+| 이름                    | 타입                                                | 필수 | 설명                                                                                        |
+| ----------------------- | --------------------------------------------------- | ---- | ------------------------------------------------------------------------------------------- |
+| `items`                 | `RadialMenuItem[]`                                  | ✓    | 메뉴 항목. `id`, `label`, `icon`, `disabled`, `onSelect`를 가집니다.                        |
+| `open`                  | `boolean`                                           |      | 열림 상태 (controlled). 기본값 **true**.                                                    |
+| `onOpenChange`          | `(open, reason?) => void`                           |      | 열림 상태가 바뀌어야 할 때 호출됩니다. `reason`은 `select`, `escape`, `outside`, `trigger`. |
+| `value`                 | `string \| null`                                    |      | 선택된 항목 id (controlled). 기본값 **null**.                                               |
+| `onValueChange`         | `(id) => void`                                      |      | 선택 항목이 바뀔 때 호출됩니다.                                                             |
+| `onSelect`              | `(item, index) => void`                             |      | 항목이 선택됐을 때 호출됩니다.                                                              |
+| `closeOnSelect`         | `boolean`                                           |      | 선택 후 닫을지 여부. 기본값 **true**.                                                       |
+| `closeOnOutsidePointer` | `boolean`                                           |      | 바깥을 누르면 닫을지 여부. 기본값 **true**.                                                 |
+| `size`                  | `number`                                            |      | 메뉴 지름(px). 기본값 **280**.                                                              |
+| `innerRadius`           | `number`                                            |      | 가운데 구멍(데드존) 반지름(px). 기본값 **size × 0.2**.                                      |
+| `startAngle`            | `number`                                            |      | 첫 번째 조각의 중심 각도. 12시 방향이 0°, 시계 방향이 양수. 기본값 **0**.                   |
+| `gap`                   | `number`                                            |      | 조각 사이 간격(°). 기본값 **3**.                                                            |
+| `trigger`               | `ReactNode`                                         |      | 누르면 메뉴를 토글하는 트리거.                                                              |
+| `showLabels`            | `boolean`                                           |      | 조각 안 라벨 표시 여부. 기본값은 아이콘이 없는 항목만 라벨을 표시합니다.                    |
+| `renderCenter`          | `(props: RadialMenuCenterRenderProps) => ReactNode` |      | 가운데 허브를 직접 렌더링합니다.                                                            |
+| `centerContent`         | `ReactNode`                                         |      | 미리 볼 항목이 없을 때 가운데 허브에 표시할 내용.                                           |
+| `menuLabel`             | `string`                                            |      | 메뉴의 접근성 이름. 기본값 **'원형 메뉴'**.                                                 |
+| 기타                    | `HTMLAttributes<HTMLDivElement>`                    |      | 래퍼에 전달 (`className`, `style` 등). `onSelect` 제외.                                     |
+
+## Parameter — `RadialMenuItem`
+
+| 이름       | 타입             | 필수 | 설명                              |
+| ---------- | ---------------- | ---- | --------------------------------- |
+| `id`       | `string`         | ✓    | 항목 고유 id.                     |
+| `label`    | `string`         | ✓    | 표시 라벨이자 접근성 이름.        |
+| `icon`     | `ReactNode`      |      | 조각 안에 표시할 아이콘.          |
+| `disabled` | `boolean`        |      | 선택할 수 없게 합니다.            |
+| `onSelect` | `(item) => void` |      | 이 항목이 선택됐을 때 호출됩니다. |
+
+---
+
+## useRadialMenu (`@maru-ui/radial-menu/hook`)
+
+Headless 훅으로 화면을 직접 구성할 때 사용할 수 있습니다. 열림·선택 상태, 조각 경로와 위치 계산, `role="menu"` / `role="menuitem"` props와 키보드 처리를 제공합니다.
+
+## Parameter — `UseRadialMenuOptions`
+
+| 이름                    | 타입                      | 필수 | 설명                                           |
+| ----------------------- | ------------------------- | ---- | ---------------------------------------------- |
+| `items`                 | `RadialMenuItem[]`        | ✓    | 메뉴 항목.                                     |
+| `open`                  | `boolean`                 |      | 열림 상태 (controlled). 기본값 **true**.       |
+| `onOpenChange`          | `(open, reason?) => void` |      | 열림 상태 변경 요청.                           |
+| `value`                 | `string \| null`          |      | 선택된 항목 id (controlled). 기본값 **null**.  |
+| `onValueChange`         | `(id) => void`            |      | 선택 항목 변경.                                |
+| `onSelect`              | `(item, index) => void`   |      | 항목 선택.                                     |
+| `closeOnSelect`         | `boolean`                 |      | 선택 후 닫을지 여부. 기본값 **true**.          |
+| `closeOnOutsidePointer` | `boolean`                 |      | 바깥을 누르면 닫을지 여부. 기본값 **true**.    |
+| `size`                  | `number`                  |      | 메뉴 지름(px). 기본값 **280**.                 |
+| `innerRadius`           | `number`                  |      | 가운데 구멍 반지름(px). 기본값 **size × 0.2**. |
+| `startAngle`            | `number`                  |      | 첫 번째 조각의 중심 각도. 기본값 **0**.        |
+| `gap`                   | `number`                  |      | 조각 사이 간격(°). 기본값 **3**.               |
+
+---
+
+## CSS 변수
+
+| 변수                                 | 설명                  | 기본값    |
+| ------------------------------------ | --------------------- | --------- |
+| `--maru-radial-menu-slice`           | 조각 배경             | `#f1f1f1` |
+| `--maru-radial-menu-slice-hover`     | hover/focus 조각 배경 | `#111`    |
+| `--maru-radial-menu-slice-selected`  | 선택된 조각 배경      | `#dcdcdc` |
+| `--maru-radial-menu-text`            | 기본 텍스트           | `#555`    |
+| `--maru-radial-menu-text-strong`     | 강조 텍스트           | `#111`    |
+| `--maru-radial-menu-accent`          | 강조 색               | `#111`    |
+| `--maru-radial-menu-accent-contrast` | 강조 색 위의 텍스트   | `#fff`    |
+| `--maru-radial-menu-hub-bg`          | 가운데 허브 배경      | `#fff`    |
+
+---
+
+## Package entry points
+
+| Path                          | Contents           |
+| ----------------------------- | ------------------ |
+| `@maru-ui/radial-menu`        | `RadialMenu`       |
+| `@maru-ui/radial-menu/hook`   | `useRadialMenu`    |
+| `@maru-ui/radial-menu/styles` | Default styles CSS |
