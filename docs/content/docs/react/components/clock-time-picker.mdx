@@ -1,0 +1,199 @@
+---
+title: '@maru-ui/clock-time-picker'
+---
+
+**ClockTimePicker**는 시계판의 **시침과 분침을 움직여** 시간을 고르는 UI입니다.
+
+시침이나 분침을 직접 집어 돌릴 수 있습니다. 두 침이 겹치면 중심에 가까운 쪽은 시침, 바깥쪽은 분침입니다. 시 또는 분 숫자를 눌러 활성 침을 고른 뒤 시계판을 드래그해도 됩니다. 손을 떼면 가까운 눈금에 맞춰집니다. 분침을 12시 너머로 돌리면 실제 시계처럼 시가 함께 넘어갑니다.
+
+<Tabs items={['Preview', 'Code']}>
+  <Tab value="Preview">
+    <ClockTimePickerBasicDemo />
+  </Tab>
+  <Tab value="Code">
+
+```tsx
+import { useState } from 'react';
+import { ClockTimePicker } from '@maru-ui/clock-time-picker';
+import '@maru-ui/clock-time-picker/styles';
+
+export function Example() {
+  const [value, setValue] = useState({ hour: 15, minute: 30 });
+
+  return <ClockTimePicker value={value} onChange={setValue} />;
+}
+```
+
+  </Tab>
+</Tabs>
+
+## 설치
+
+### pnpm
+
+```bash
+pnpm add @maru-ui/clock-time-picker
+```
+
+### npm
+
+```bash
+npm i @maru-ui/clock-time-picker
+```
+
+### yarn
+
+```bash
+yarn add @maru-ui/clock-time-picker
+```
+
+스타일을 쓰려면 엔트리에서 CSS를 한 번 불러옵니다.
+
+```tsx
+import '@maru-ui/clock-time-picker/styles';
+```
+
+`value.hour`는 표시 형식과 관계없이 항상 **0–23**입니다. 오후 3시 30분은 `{ hour: 15, minute: 30 }`입니다.
+
+## Example
+
+### 시/분 패널 숨기기
+
+`showPanel={false}`이면 시/분 패널을 숨깁니다. 12시간제에서는 오전/오후 패널이 그대로 남습니다. 시계판에 포커스한 뒤 좌우 방향키로 시/분을 고르고, 상하 방향키로 값을 바꿀 수 있습니다.
+
+<Tabs items={['Preview', 'Code']}>
+  <Tab value="Preview">
+    <ClockTimePickerHiddenPanelDemo />
+  </Tab>
+  <Tab value="Code">
+
+```tsx
+import { useState } from 'react';
+import { ClockTimePicker } from '@maru-ui/clock-time-picker';
+import '@maru-ui/clock-time-picker/styles';
+
+export function HiddenPanelExample() {
+  const [value, setValue] = useState({ hour: 15, minute: 30 });
+
+  return <ClockTimePicker value={value} onChange={setValue} showPanel={false} />;
+}
+```
+
+  </Tab>
+</Tabs>
+
+### 패널 커스터마이징
+
+`renderPanel`로 시/분 패널을, `renderPeriod`로 오전/오후 패널을 직접 그릴 수 있습니다. 키보드 조작을 유지하려면 전달받은 spinbutton/period 버튼 props를 그대로 연결하면 됩니다.
+
+<Tabs items={['Preview', 'Code']}>
+  <Tab value="Preview">
+    <ClockTimePickerCustomPanelDemo />
+  </Tab>
+  <Tab value="Code">
+
+```tsx
+import { useState } from 'react';
+import type {
+  ClockTimePickerPanelRenderProps,
+  ClockTimePickerPeriodRenderProps,
+} from '@maru-ui/clock-time-picker';
+import { ClockTimePicker } from '@maru-ui/clock-time-picker';
+import '@maru-ui/clock-time-picker/styles';
+
+function CustomPanel(props: ClockTimePickerPanelRenderProps) {
+  return (
+    <div>
+      <button {...props.getHourSpinbuttonProps()}>
+        {props.displayHour.toString().padStart(2, '0')}
+      </button>
+      :
+      <button {...props.getMinuteSpinbuttonProps()}>
+        {props.displayMinute.toString().padStart(2, '0')}
+      </button>
+    </div>
+  );
+}
+
+function CustomPeriod(props: ClockTimePickerPeriodRenderProps) {
+  return (
+    <div>
+      <button {...props.getPeriodButtonProps('am')}>AM</button>
+      <button {...props.getPeriodButtonProps('pm')}>PM</button>
+    </div>
+  );
+}
+
+export function CustomPanelExample() {
+  const [value, setValue] = useState({ hour: 15, minute: 30 });
+
+  return (
+    <ClockTimePicker
+      value={value}
+      onChange={setValue}
+      renderPanel={CustomPanel}
+      renderPeriod={CustomPeriod}
+    />
+  );
+}
+```
+
+  </Tab>
+</Tabs>
+
+### 24시간제
+
+`hour12={false}`이면 시계판에 바깥쪽 12–11, 안쪽 00–23 숫자가 함께 표시됩니다.
+
+<Tabs items={['Preview', 'Code']}>
+  <Tab value="Preview">
+    <ClockTimePickerHour24Demo />
+  </Tab>
+  <Tab value="Code">
+
+```tsx
+import { useState } from 'react';
+import { ClockTimePicker } from '@maru-ui/clock-time-picker';
+import '@maru-ui/clock-time-picker/styles';
+
+export function Hour24Example() {
+  const [value, setValue] = useState({ hour: 15, minute: 30 });
+
+  return <ClockTimePicker value={value} onChange={setValue} hour12={false} />;
+}
+```
+
+  </Tab>
+</Tabs>
+
+## Parameter — `ClockTimePickerProps`
+
+| 이름           | 타입                                                     | 필수 | 설명                                                    |
+| -------------- | -------------------------------------------------------- | ---- | ------------------------------------------------------- |
+| `value`        | `{ hour: number; minute: number }`                       | ✓    | 현재 선택된 시간. `hour`는 0–23, `minute`는 0–59입니다. |
+| `onChange`     | `(value) => void`                                        | ✓    | 선택이 바뀌었을 때 호출됩니다.                          |
+| `hour12`       | `boolean`                                                |      | 12시간제와 오전/오후 토글. 기본값 **true**.             |
+| `minuteStep`   | `number`                                                 |      | 분 스냅 단위. 기본값 **1**.                             |
+| `size`         | `number`                                                 |      | 시계판 지름(px). 기본값 **280**.                        |
+| `showPanel`    | `boolean`                                                |      | 시/분 패널 표시 여부. 기본값 **true**.                  |
+| `renderPanel`  | `(props: ClockTimePickerPanelRenderProps) => ReactNode`  |      | 시/분 패널을 직접 렌더링합니다.                         |
+| `renderPeriod` | `(props: ClockTimePickerPeriodRenderProps) => ReactNode` |      | 오전/오후 패널을 직접 렌더링합니다.                     |
+| 기타           | `HTMLAttributes<HTMLDivElement>`                         |      | 래퍼에 전달 (`className`, `style` 등). `onChange` 제외. |
+
+키보드로는 시/분 spinbutton에 포커스한 뒤 방향키로 값을 바꿀 수 있습니다. 분이 12시를 넘어가면 시도 함께 바뀝니다. `showPanel={false}`이면 시계판에 포커스한 뒤 좌우 방향키로 시/분을 고르고, 상하 방향키로 값을 바꿉니다.
+
+---
+
+## useClockTimePicker (`@maru-ui/clock-time-picker/hook`)
+
+Headless 훅으로 화면을 직접 구성할 때 사용할 수 있습니다.
+
+## Parameter — `UseClockTimePickerOptions`
+
+| 이름         | 타입                               | 필수 | 설명                             |
+| ------------ | ---------------------------------- | ---- | -------------------------------- |
+| `value`      | `{ hour: number; minute: number }` | ✓    | controlled 선택 값.              |
+| `onChange`   | `(value) => void`                  | ✓    | 선택 변경 시 호출합니다.         |
+| `hour12`     | `boolean`                          |      | 12시간제 여부. 기본값 **true**.  |
+| `minuteStep` | `number`                           |      | 분 스냅 단위. 기본값 **1**.      |
+| `size`       | `number`                           |      | 시계판 지름(px). 기본값 **280**. |

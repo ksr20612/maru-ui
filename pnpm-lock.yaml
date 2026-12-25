@@ -32,6 +32,9 @@ importers:
 
   docs:
     dependencies:
+      '@maru-ui/clock-time-picker':
+        specifier: workspace:*
+        version: link:../packages/react/clock-time-picker
       '@maru-ui/picker-view':
         specifier: workspace:*
         version: link:../packages/react/picker-view
@@ -226,6 +229,42 @@ importers:
       vite:
         specifier: ^6.0.0
         version: 6.4.1(@types/node@22.19.15)(jiti@2.6.1)(lightningcss@1.32.0)
+
+  packages/react/clock-time-picker:
+    devDependencies:
+      '@maru-ui/config-typescript':
+        specifier: workspace:*
+        version: link:../../config-typescript
+      '@maru-ui/core':
+        specifier: workspace:*
+        version: link:../../core
+      '@maru-ui/react-hooks':
+        specifier: workspace:*
+        version: link:../react-hooks
+      '@storybook/react':
+        specifier: ^8.4.7
+        version: 8.6.18(react-dom@19.2.4(react@19.2.4))(react@19.2.4)(storybook@8.6.18(prettier@3.8.1))(typescript@5.9.3)
+      '@types/react':
+        specifier: ^19.0.1
+        version: 19.2.14
+      '@types/react-dom':
+        specifier: ^19.0.1
+        version: 19.2.3(@types/react@19.2.14)
+      react:
+        specifier: ^19.0.0
+        version: 19.2.4
+      react-dom:
+        specifier: ^19.0.0
+        version: 19.2.4(react@19.2.4)
+      typescript:
+        specifier: ^5.8.3
+        version: 5.9.3
+      vite:
+        specifier: ^6.0.0
+        version: 6.4.1(@types/node@22.19.15)(jiti@2.6.1)(lightningcss@1.32.0)
+      vite-plugin-dts:
+        specifier: ^4.0.0
+        version: 4.5.4(@types/node@22.19.15)(rollup@4.59.0)(typescript@5.9.3)(vite@6.4.1(@types/node@22.19.15)(jiti@2.6.1)(lightningcss@1.32.0))
 
   packages/react/picker-view:
     devDependencies:
