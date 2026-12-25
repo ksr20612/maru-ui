@@ -1,14 +1,16 @@
 import { useEffect, useState } from 'react';
 
 export default function usePrefersReducedMotion() {
-  const [reduced, setReduced] = useState(() => isPrefersReducedMotion());
+  const [reduced, setReduced] = useState(false);
 
   useEffect(() => {
-    if (typeof window === 'undefined' || !window?.matchMedia) return;
+    if (typeof window === 'undefined' || !window.matchMedia) return;
 
     const media = window.matchMedia('(prefers-reduced-motion: reduce)');
 
-    const handleChange = (e: MediaQueryListEvent) => setReduced(isPrefersReducedMotion(e));
+    setReduced(media.matches);
+
+    const handleChange = (e: MediaQueryListEvent) => setReduced(e.matches);
 
     media.addEventListener('change', handleChange);
 
@@ -19,9 +21,3 @@ export default function usePrefersReducedMotion() {
 
   return reduced;
 }
-
-const isPrefersReducedMotion = (e?: MediaQueryListEvent) => {
-  if (!window?.matchMedia) return false;
-
-  return e?.matches ?? window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-};

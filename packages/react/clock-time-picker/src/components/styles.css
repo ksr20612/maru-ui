@@ -1,0 +1,204 @@
+.maru-clock-time-picker {
+  --maru-clock-time-picker-size: 280px;
+  --maru-clock-time-picker-face-bg: #f3f3f3;
+  --maru-clock-time-picker-text: #666;
+  --maru-clock-time-picker-text-strong: #111;
+  --maru-clock-time-picker-accent: #111;
+  --maru-clock-time-picker-accent-contrast: #fff;
+  --maru-clock-time-picker-hand: #111;
+  --maru-clock-time-picker-hand-muted: #9a9a9a;
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  color: var(--maru-clock-time-picker-text-strong);
+  user-select: none;
+  touch-action: none;
+}
+
+.maru-clock-time-picker__readout {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.maru-clock-time-picker__segments {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.maru-clock-time-picker__segment {
+  min-width: 72px;
+  padding: 8px 10px;
+  border: 0;
+  border-radius: 10px;
+  background: #eee;
+  color: var(--maru-clock-time-picker-text);
+  font: inherit;
+  font-size: 2.5rem;
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.maru-clock-time-picker__segment--active {
+  background: var(--maru-clock-time-picker-accent);
+  color: var(--maru-clock-time-picker-accent-contrast);
+}
+
+.maru-clock-time-picker__segment:focus-visible,
+.maru-clock-time-picker__period:focus-visible {
+  outline: 2px solid white;
+  box-shadow: 0 0 0 4px black;
+}
+
+.maru-clock-time-picker__colon {
+  font-size: 2.25rem;
+  line-height: 1;
+}
+
+.maru-clock-time-picker__periods {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.maru-clock-time-picker__period {
+  min-width: 52px;
+  padding: 6px 8px;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  background: #fff;
+  color: var(--maru-clock-time-picker-text);
+  font: inherit;
+  font-size: 0.875rem;
+  cursor: pointer;
+}
+
+.maru-clock-time-picker__period--selected {
+  border-color: var(--maru-clock-time-picker-accent);
+  background: var(--maru-clock-time-picker-accent);
+  color: var(--maru-clock-time-picker-accent-contrast);
+}
+
+.maru-clock-time-picker__face {
+  position: relative;
+  width: var(--maru-clock-time-picker-size);
+  height: var(--maru-clock-time-picker-size);
+  border-radius: 50%;
+  background: var(--maru-clock-time-picker-face-bg);
+  cursor: grab;
+}
+
+.maru-clock-time-picker__face--dragging {
+  cursor: grabbing;
+}
+
+.maru-clock-time-picker__face:focus-visible {
+  outline: 2px solid white;
+  box-shadow: 0 0 0 4px black;
+}
+
+.maru-clock-time-picker__number {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  margin: -18px 0 0 -18px;
+  border-radius: 50%;
+  color: var(--maru-clock-time-picker-text);
+  font-size: 0.95rem;
+  pointer-events: none;
+}
+
+.maru-clock-time-picker__number--inner {
+  width: 32px;
+  height: 32px;
+  margin: -16px 0 0 -16px;
+  font-size: 0.8rem;
+}
+
+.maru-clock-time-picker__number--selected {
+  background: var(--maru-clock-time-picker-accent);
+  color: var(--maru-clock-time-picker-accent-contrast);
+}
+
+.maru-clock-time-picker__hand {
+  position: absolute;
+  left: 50%;
+  bottom: 50%;
+  width: 2px;
+  border-radius: 999px;
+  background: var(--maru-clock-time-picker-hand-muted);
+  transform-origin: center bottom;
+  pointer-events: none;
+  transition: transform 120ms ease-out;
+}
+
+.maru-clock-time-picker--reduced-motion .maru-clock-time-picker__hand,
+.maru-clock-time-picker__face--dragging .maru-clock-time-picker__hand {
+  transition: none;
+}
+
+.maru-clock-time-picker__hand--hour {
+  width: 4px;
+  height: calc(var(--maru-clock-time-picker-size) * 0.28);
+  margin-left: -2px;
+}
+
+.maru-clock-time-picker--inner-hour .maru-clock-time-picker__hand--hour {
+  height: calc(var(--maru-clock-time-picker-size) * 0.22);
+}
+
+.maru-clock-time-picker__hand--minute {
+  height: calc(var(--maru-clock-time-picker-size) * 0.42);
+  margin-left: -1px;
+}
+
+.maru-clock-time-picker__hand--active {
+  background: var(--maru-clock-time-picker-hand);
+}
+
+.maru-clock-time-picker__hand--hovered {
+  box-shadow: 0 0 0 6px rgb(17 17 17 / 8%);
+}
+
+.maru-clock-time-picker__hand--active.maru-clock-time-picker__hand--minute {
+  width: 3px;
+  margin-left: -1.5px;
+}
+
+.maru-clock-time-picker__center {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 10px;
+  height: 10px;
+  margin: -5px 0 0 -5px;
+  border-radius: 50%;
+  background: var(--maru-clock-time-picker-hand);
+  pointer-events: none;
+}
+
+.maru-clock-time-picker__hint {
+  margin: 0;
+  color: var(--maru-clock-time-picker-text);
+  font-size: 0.875rem;
+}
+
+.maru-clock-time-picker__sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
