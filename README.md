@@ -115,7 +115,7 @@ pnpm add @maru-ui/radial-menu
 | 패키지                                                                                                  | 역할                                    |
 | ------------------------------------------------------------------------------------------------------- | --------------------------------------- |
 | [`@maru-ui/core`](https://maru-ui-docs.vercel.app/docs/core)                                            | 프레임워크에 묶이지 않는 공통 로직·엔진 |
-| [`@maru-ui/react-hooks`](https://maru-ui-docs.vercel.app/docs/react-hooks/overview)                     | 관성, SSR 레이아웃 이펙트, 모션 선호 훅 |
+| [`@maru-ui/react-hooks`](https://maru-ui-docs.vercel.app/docs/react-hooks/overview)                     | 관성, SSR 레이아웃 이펙트 등의 컴포넌트 레벨의 공통 훅 |
 | [`@maru-ui/picker-view`](https://maru-ui-docs.vercel.app/docs/react/components/picker-view)             | 휠/스크롤형 선택 UI와 Headless 훅       |
 | [`@maru-ui/clock-time-picker`](https://maru-ui-docs.vercel.app/docs/react/components/clock-time-picker) | 시계형 TimePicker와 Headless 훅         |
 | [`@maru-ui/radial-menu`](https://maru-ui-docs.vercel.app/docs/react/components/radial-menu)             | 원형 메뉴와 Headless 훅                 |
